@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.DS_Store
+
+# Real thoughts, participant records, and database backups must stay out of Git.
+private/
+research-raw/
+user-data/
+backups/
+lucid-export-*
+lucid-backup-*
