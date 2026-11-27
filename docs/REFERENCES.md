@@ -1,0 +1,25 @@
+# LUCID 参考来源与证据边界
+
+核查日期：2026-11-27（北京时间）。仅列本轮实际查阅的主要来源。文档中的设计方案和数字目标是项目建议，并非来源对本产品的认可。
+
+| 编号 | 来源 | 用于本项目的内容 | 证据限制 |
+| --- | --- | --- | --- |
+| R1 | [ThinkClear: Thought Journal · App Store](https://apps.apple.com/us/app/thinkclear-thought-journal/id6775828052) | 识别参考产品及其描述的输入、四类整理和后续引导逻辑 | 开发者公开介绍；未进行实机体验，未验证减负效果或市场表现。不是同名 ThinkClear AI 清理工具，也不是 thinkclear.io 的记忆日记 |
+| R2 | [NHS · Reframing unhelpful thoughts](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/) | 检查证据、考虑其他解释、允许无法改变想法的内容方向 | 通用自助材料，不等于 LUCID 的临床有效性证据 |
+| R3 | [NHS · Tackling your worries](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/tackling-your-worries/) | 区分可采取行动与暂不能处理的担忧，帮助形成停止/暂缓出口 | 本产品的站内暂缓机制是设计推论，未复制完整干预，也未验证效果 |
+| R4 | [React · Build a React app from Scratch](https://react.dev/learn/build-a-react-app-from-scratch) | 了解以 Vite 建立 React 应用的路径及自行组装的维护代价 | React 同时建议评估框架；采用纯前端来自本项目无服务端需求的判断 |
+| R5 | [Vite · Getting Started](https://vite.dev/guide/) | React TS 模板、静态构建和环境要求 | 建工程时须重新核对版本兼容性，当前没有锁文件 |
+| R6 | [Dexie · Get started with Dexie in React](https://dexie.org/docs/Tutorial/React) 与 [Transaction](https://dexie.org/docs/Transaction/Transaction) | 本地数据库、响应查询、事务组织 | 技术能力不自动保证无损保存；必须验证错误路径 |
+| R7 | [Vite PWA · Prompt for new content refreshing](https://vite-pwa-org.netlify.app/guide/prompt-for-update.html) | PWA 提示更新策略，避免用户未保存时直接刷新 | 离线与更新仍需各平台真机验收，不能等同后台定时通知 |
+| R8 | [W3C · Understanding SC 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) | 触控目标与间距的可达性依据 | 文档解释的 AA 最小目标为 24×24 CSS px，存在例外；本项目自行采用≥44px 的更宽裕目标 |
+| R9 | [MDN · Storage quotas and eviction criteria](https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria) | 存储按 origin 隔离、配额与回收、持久存储请求的边界 | 浏览器实现会变化；本地保存不意味着永久可用或应用级加密 |
+| R10 | [W3C · Understanding SC 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) | 普通文字对比度与可读性目标 | 正式界面的所有状态仍需验证，不能仅凭 token 表宣称符合全部标准 |
+
+## 结论的使用范围
+
+1. **已核实的产品信息**：R1 描述的是 ThinkClear: Thought Journal，由 Shivam Vaghani 提供。引用其流程不代表体验过全部页面，也不复用其品牌、界面或文案资产。
+2. **有参考依据的内容方向**：R2–R3 支持一般性的整理思路。LUCID 的卡片、短路径、三种收束和低压力呈现属于本轮设计建议。
+3. **尚无证据的产品结果**：当前没有访谈、真实使用或对照研究，因此不宣称用户会减少多少内耗、多久变轻松、改善何种症状或具有独有市场优势。
+4. **暂未展开的研究**：这不是完整竞品市场报告。当前完成对指定参考产品的核实，没有把初步检索冒充市场穷尽或商业机会验证。
+
+正文中 [R1]–[R10] 对应上表。外链内容后续可能变化；重大技术决策和公开宣传前重新核验。
