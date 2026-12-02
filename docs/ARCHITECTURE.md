@@ -244,3 +244,39 @@ SwiftUI 视图 → ThoughtStore → Codable 模型 → UserDefaults。草稿包�
 设备 AI 仅辅助核对表达类型和生成可编辑决策候选，不核实现实真假、感受对错或他人动机。支持混合表达、不确定、逐字引用校验和手动保留理解；输入上限 1,200 字，可选原文片段，不静默截断。地区不可用不能靠 App 强制开启。云端模型、独立 Core ML / Natural Language 分类器仍为候选方案，未部署；不把本机规则称为 AI。
 
 Plus 仅方案预览，未接 StoreKit 购买、云账号、云同步或额度服务。未来云模型通过业务后端调用，厂商密钥不放客户端；具体服务和协议尚未确定。
+
+
+### v0.8.0 原生技术架构增量
+
+本文所附 v0.8.0 更新按生成时的 `ec7556c0ae0295c9bd8eafa06451f6df877f586e` 快照归档；原生 [PR #2](https://github.com/canchuang/LUCID-IOS/pull/2) 同步时仍未合并，头提交已推进到 `70f8ed9a0acb999f823a76bd839f78338185c446`。不可把这份快照直接称为原生 main 的当前实现。
+
+以下仅追加原生 iOS 的增量，原小程序、Web、服务端与其他技术规划按原版本保留。完整说明见 [v0.8.0 更新记录](LUCID-iOS-v0.8.0-update.md)。
+
+| 层级 | 当前实现与本次变化 |
+| --- | --- |
+| 应用与界面 | Swift / SwiftUI 原生工程；最低运行系统 iOS / iPadOS 17，无第三方依赖。 |
+| 原生视觉 | iOS 26 使用系统玻璃能力；旧系统回退；本次集中调整 `Theme` 与分类语义色。 |
+| 导航与交互 | 沿用 `NavigationSplitView`、`NavigationStack` 和系统 sheet；本次增加草稿列表与整卡点击。 |
+| 状态管理 | `ThoughtStore` 使用 `ObservableObject` / `@Published` 管理输入、整理流程、记录及保留草稿。 |
+| 本地持久化 | `Codable` / JSON / `UserDefaults`；本次扩展工作区以容纳多条未完成草稿。 |
+| 导入导出 | 继续使用 JSON 备份与按标识合并；本次加入保留草稿。 |
+| 设备 AI | 沿用 Apple Foundation Models；需要设备、系统、地区、语言及模型实际可用。本次没有新增云端 AI 接口或独立本地分类器。 |
+| 语音 | 沿用 `AVAudioEngine` / `SFSpeechRecognizer` 设备端识别。 |
+| 订阅与账户 | 继续为本机流程和方案预览；本次没有接通真实购买、云账号或额度服务。 |
+| 验证 | GitHub Actions 执行状态/迁移检查、Apple SDK 模拟器编译和 iPad UI 检查。 |
+
+#### 主要修改文件
+
+| 文件 | 变化 |
+| --- | --- |
+| `Sources/AppModule/LUCIDApp.swift` | 品牌色、背景、内容面、深色模式及四类语义色。 |
+| `Sources/AppModule/HomeView.swift` | 空白新建入口、全部草稿列表、卡片视觉与整区点击。 |
+| `Sources/AppModule/ClarificationModels.swift` | 新增保留草稿模型，扩展工作区和首页摘要。 |
+| `Sources/AppModule/ThoughtStore.swift` | 新建、保留、切换、恢复、备份及关联删除。 |
+| `Sources/AppModule/ReviewView.swift` | 移除记录卡片独立查看入口，明确整卡点击区。 |
+| `NativeValidation/StateChecks.swift` | 多草稿、恢复、兼容、备份和损坏数据保护回归。 |
+| `NativeValidation/RotationChecks.swift` | 空白新建、恢复旧草稿、卡片空白区点击与既有旋转检查。 |
+| `Package.swift` / `NativeValidation/Info.plist` | 版本统一更新为 `0.8.0 (10)`。 |
+
+表中 `Sources/AppModule/` 和 `Package.swift` 均位于 `LUCID-iOS-Home 2.swiftpm/` 内。
+
