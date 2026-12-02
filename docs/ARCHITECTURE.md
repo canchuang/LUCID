@@ -1,41 +1,7 @@
-# LUCID 技术架构 · 原生 iOS 同步
-
-更新：2026-12-02（北京时间）。当前原生实现以 [LUCID-IOS main 的 34546fb](https://github.com/canchuang/LUCID-IOS/commit/34546fb5a5feae07bc44af507106914a00bb839f) 为核验基线，应用版本 0.7.1 (9)。本节描述已读取的源码；验证状态见 [VALIDATION](VALIDATION.md)。完整运行说明与状态矩阵见 [IOS-NATIVE](IOS-NATIVE.md)。
-
-## 原生技术栈
-
-| 层 | 当前实现 | 边界 |
-| --- | --- | --- |
-| 语言与工程 | Swift；swift-tools-version 5.9；Swift 5 语言模式；Swift Package App（.swiftpm） | 不等于已固定编译器为 Swift 5.9；无第三方依赖 |
-| 界面与状态 | SwiftUI；SF Symbols；少量 UIKit 桥接；Combine ObservableObject / @Published；@MainActor ThoughtStore | 未采用 React Native、Flutter 或网页容器 |
-| 系统与工具 | iOS / iPadOS 17.0 起；iPhone、iPad；Swift Playgrounds 4.7+ 且含 iOS 26 SDK | 运行系统最低版本与编译 SDK 分开；不宣称支持原生 Android / Windows |
-| 导航与适配 | NavigationSplitView、NavigationStack、sheet；依可用宽高和字号切换 | 横竖屏保持导航容器；真机旋转仍需验收 |
-| iOS 26 视觉 | glassEffect、GlassEffectContainer、glass / glassProminent、safeAreaBar | iOS 17–18 使用系统按钮、regularMaterial 与 safeAreaInset；降低透明度使用实色 |
-| 数据 | UserDefaults + JSONEncoder / JSONDecoder；@AppStorage 保存外观 | 当前未用 SwiftData、Core Data、CloudKit 或应用级加密 |
-| 语音 | Speech SFSpeechRecognizer + AVFoundation AVAudioEngine | 强制中文设备端识别；不支持则保留键盘；最长 180 秒；不保存音频文件 |
-| 设备 AI | Apple Foundation Models；LanguageModelSession；@Generable / @Guide 结构化输出 | 需 iOS 26、设备/地区/语言支持且 Apple Intelligence 已开启、模型就绪；不可用时手动整理 |
-| 检查 | NativeValidation 同源 Xcode 工程；状态/迁移检查；iPad 旋转与点击测试；GitHub Actions macos-26 | 有测试代码不代表通过，最新主分支 CI 未通过 |
-
-## 数据流与恢复
-
-SwiftUI 视图 → ThoughtStore → Codable 模型 → UserDefaults。草稿包含原文、分支回答、当前步骤、选中片段与分类结果；同一原文的再次澄清追加 history，不覆盖原文和旧行动。固定工作区 ID 防止同次整理重复保存；修改原文会清除旧分类结果，异步建议只写入仍匹配的草稿。
-
-保留旧 records.v1 与 workspace.v2 存储键和旧记录兼容路径；升级沿用 Bundle ID `design.xihe.lucid.nativehome`。JSON 导出包含记录、历史、补记、方法卡和草稿；导入按 ID 合并，不覆盖本机同 ID 记录和正在写的草稿。当前导入上限 20,000,000 字节、10,000 条记录，备份格式为 `LUCID-native-backup` / version 1。此格式与下方旧小程序备份契约不同，未实现跨端直接互导。
-
-解码失败保留原始数据并阻止覆盖；编码失败有错误提示。但 UserDefaults 写入不提供业务层磁盘成功回执，也没有跨键事务；不承诺断电零丢失或存储满已安全通过。记录增长后的文件存储/数据库迁移属于后续评估。
-
-## AI 与服务边界
-
-设备 AI 仅辅助核对表达类型和生成可编辑决策候选，不核实现实真假、感受对错或他人动机。支持混合表达、不确定、逐字引用校验和手动保留理解；输入上限 1,200 字，可选原文片段，不静默截断。地区不可用不能靠 App 强制开启。云端模型、独立 Core ML / Natural Language 分类器仍为候选方案，未部署；不把本机规则称为 AI。
-
-Plus 仅方案预览，未接 StoreKit 购买、云账号、云同步或额度服务。未来云模型通过业务后端调用，厂商密钥不放客户端；具体服务和协议尚未确定。
-
----
-
-<details>
-<summary>历史方案：微信小程序 v0.2（保留参考，不作为原生 iOS 的技术或数据契约）</summary>
-
 # LUCID 技术架构
+
+> 维护说明（2026-12-02）：以下保留原有小程序方案及其版本记录，正文直接展示。原生 iOS 内容在文末独立补充，两端方案并列维护；原文中的开发状态描述按对应版本理解。
+
 
 版本 v0.2 · 2026-11-27。用户已明确微信小程序优先，支持电脑、平板和手机，重视流畅性。本版替代 v0.1 的 PWA 实施方案；尚未建立应用工程。
 
@@ -244,4 +210,37 @@ JSON 为恢复格式：appId=lucid、exportVersion=1、exportedAt、cards/sessio
 主包项目预算≤1.5MiB（以开发者工具包体积报告口径记录），常用文字图标随包，避免大图与远程字体。冷启动目标在声明网络/设备/微信版本下 p75≤2秒，热启动可交互 p95≤1秒；首次安装与缓存启动分开测。滚动以设备刷新率为参照报告掉帧与长帧，不承诺所有设备锁60帧。
 
 三端均须测试输入法、窗口缩放、旋转、长文、搜索、重启恢复、断网、存储满、更新不丢稿和文件备份。最低客户端/基础库版本必须经兼容矩阵确定后锁定；目前尚未确定，不能写“全部微信版本可用”。
-</details>
+
+---
+
+## 原生 iOS 补充（2026-12-02）
+
+本节单独记录原生 iOS / iPadOS 的技术与实现，不替换上文小程序方案。核验基线为 LUCID-IOS main `34546fb5a5feae07bc44af507106914a00bb839f`，应用版本 0.7.1 (9)。完整实现、运行方法及证据见 [IOS-NATIVE](IOS-NATIVE.md)。
+
+### 原生技术栈
+
+| 层 | 当前实现 | 边界 |
+| --- | --- | --- |
+| 语言与工程 | Swift；swift-tools-version 5.9；Swift 5 语言模式；Swift Package App（.swiftpm） | 不等于已固定编译器为 Swift 5.9；无第三方依赖 |
+| 界面与状态 | SwiftUI；SF Symbols；少量 UIKit 桥接；Combine ObservableObject / @Published；@MainActor ThoughtStore | 未采用 React Native、Flutter 或网页容器 |
+| 系统与工具 | iOS / iPadOS 17.0 起；iPhone、iPad；Swift Playgrounds 4.7+ 且含 iOS 26 SDK | 运行系统最低版本与编译 SDK 分开；不宣称支持原生 Android / Windows |
+| 导航与适配 | NavigationSplitView、NavigationStack、sheet；依可用宽高和字号切换 | 横竖屏保持导航容器；真机旋转仍需验收 |
+| iOS 26 视觉 | glassEffect、GlassEffectContainer、glass / glassProminent、safeAreaBar | iOS 17–18 使用系统按钮、regularMaterial 与 safeAreaInset；降低透明度使用实色 |
+| 数据 | UserDefaults + JSONEncoder / JSONDecoder；@AppStorage 保存外观 | 当前未用 SwiftData、Core Data、CloudKit 或应用级加密 |
+| 语音 | Speech SFSpeechRecognizer + AVFoundation AVAudioEngine | 强制中文设备端识别；不支持则保留键盘；最长 180 秒；不保存音频文件 |
+| 设备 AI | Apple Foundation Models；LanguageModelSession；@Generable / @Guide 结构化输出 | 需 iOS 26、设备/地区/语言支持且 Apple Intelligence 已开启、模型就绪；不可用时手动整理 |
+| 检查 | NativeValidation 同源 Xcode 工程；状态/迁移检查；iPad 旋转与点击测试；GitHub Actions macos-26 | 有测试代码不代表通过，最新主分支 CI 未通过 |
+
+### 数据流与恢复
+
+SwiftUI 视图 → ThoughtStore → Codable 模型 → UserDefaults。草稿包含原文、分支回答、当前步骤、选中片段与分类结果；同一原文的再次澄清追加 history，不覆盖原文和旧行动。固定工作区 ID 防止同次整理重复保存；修改原文会清除旧分类结果，异步建议只写入仍匹配的草稿。
+
+保留旧 records.v1 与 workspace.v2 存储键和旧记录兼容路径；升级沿用 Bundle ID `design.xihe.lucid.nativehome`。JSON 导出包含记录、历史、补记、方法卡和草稿；导入按 ID 合并，不覆盖本机同 ID 记录和正在写的草稿。当前导入上限 20,000,000 字节、10,000 条记录，备份格式为 `LUCID-native-backup` / version 1。此格式与上文小程序备份契约不同，未实现跨端直接互导。
+
+解码失败保留原始数据并阻止覆盖；编码失败有错误提示。但 UserDefaults 写入不提供业务层磁盘成功回执，也没有跨键事务；不承诺断电零丢失或存储满已安全通过。记录增长后的文件存储/数据库迁移属于后续评估。
+
+### AI 与服务边界
+
+设备 AI 仅辅助核对表达类型和生成可编辑决策候选，不核实现实真假、感受对错或他人动机。支持混合表达、不确定、逐字引用校验和手动保留理解；输入上限 1,200 字，可选原文片段，不静默截断。地区不可用不能靠 App 强制开启。云端模型、独立 Core ML / Natural Language 分类器仍为候选方案，未部署；不把本机规则称为 AI。
+
+Plus 仅方案预览，未接 StoreKit 购买、云账号、云同步或额度服务。未来云模型通过业务后端调用，厂商密钥不放客户端；具体服务和协议尚未确定。
