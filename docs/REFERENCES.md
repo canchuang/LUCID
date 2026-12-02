@@ -1,3 +1,27 @@
+# LUCID 来源与证据 · 原生 iOS 更新
+
+核验日期：2026-12-02（北京时间）。本轮直接读取以下原生仓库文件和 CI 状态；固定源码提交为 `34546fb5a5feae07bc44af507106914a00bb839f`。历史参考保留在下方，不重新声称核验了其当前网页或效果。
+
+| 编号 | 来源 | 可支持的内容 | 不能支持的结论 |
+| --- | --- | --- | --- |
+| N1 | [Package.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Package.swift) | 版本 0.7.1 (9)、iOS 17、pad/phone、语言模式、权限声明、Bundle ID | 不证明编译或上架成功 |
+| N2 | [原生 README](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/README.md) | 流程说明、Playgrounds / Working Copy 运行方式、版本演进与边界 | 自述的验收计划不自动变为通过结果 |
+| N3 | [ThoughtStore.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Sources/AppModule/ThoughtStore.swift) | UserDefaults JSON、草稿/历史、导入合并、读取失败保护的实现 | 不证明磁盘失败回执、跨键事务或大规模性能 |
+| N4 | [NativeIntelligence.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Sources/AppModule/NativeIntelligence.swift) | Foundation Models 调用、可用性检测、结构化输出、1,200 字限制 | 不证明用户地区可用或模型语义准确率 |
+| N5 | [VoiceController.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Sources/AppModule/VoiceController.swift) | 中文设备端 Speech / AVAudioEngine、权限、180 秒与停止逻辑 | 不证明真机识别质量和全部中断场景通过 |
+| N6 | [LUCIDApp.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Sources/AppModule/LUCIDApp.swift) | 系统主题、四类配色、iOS 26 控件和旧系统降级 | 不证明实际帧率、对比度和可达性全部达标 |
+| N7 | [workflow](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/.github/workflows/native-validation.yml) 与 [当前 run](https://github.com/canchuang/LUCID-IOS/actions/runs/46673681731) | 自动检查定义；对应主分支 run failure、job cancelled | 不能宣称本次编译、迁移和旋转检查全通过，也不能单凭取消认定编译错误 |
+| N8 | [AI 分类核对候选方案](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/docs/AI-CLASSIFICATION-OPTIONS.md) | 设备不可用时的云模型、本地分类器、自检路线与边界 | 不表示已选厂商、已训练模型或云服务已部署 |
+
+近期对话提供用户方向与约束，具体技术和版本以本轮源码为准；不同日期的助手输出不当成测试证书。官方 API 链接沿用实现仓库中的参考，本轮未据此重新发布系统支持范围或上架政策结论。
+
+完整源文件索引和运行方式见 [IOS-NATIVE](IOS-NATIVE.md)；会员研究、图标与分类提案是设计来源，不是付费、录音或原生连线已运行的证据。
+
+---
+
+<details>
+<summary>历史基线：2026-11-27 微信小程序方案（原生 iOS 以本页顶部更新为准）</summary>
+
 # LUCID 参考来源与证据边界
 
 核查日期：2026-11-27（北京时间）。仅列本轮实际查阅的主要来源。文档中的设计方案和数字目标是项目建议，并非来源对本产品的认可。
@@ -30,3 +54,5 @@ R4–R7、R9 仅保留为v0.1 Web方案背景，不再作为首版微信工程�
 - **R12**：[Taro 维护方全局配置文档](https://docs.taro.zone/docs/3.x/app-config)。检索摘要说明 resizable 的大屏窗口/旋转配置；本轮正文抓取超时，故仅作辅助，正式开发需再次核对微信基础库和客户端能力。没有因此选择 Taro。
 
 微信开发者官网本轮无法成功读取具体页面，因此原生存储协议、渲染基线、性能数字均明确写为工程设计/待验证项；不以社区转载替代官方兼容表，不声称已核实全部API在各端一致。正式工程创建前按开发者工具与当前微信官方文档确认各API可用性。
+
+</details>
