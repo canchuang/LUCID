@@ -1,5 +1,31 @@
 # LUCID · 把想法理清一点
 
+## 网页测试版与运行截图
+
+[打开 LUCID 网页测试版](https://portfolio-redesign--yanxihe-desgin.netlify.app/lucid/)
+
+写下困扰后，可以手动整理、使用“陪你理理”或“做个选择”，并保存、回看记录。网页测试版可从浏览器直接打开。
+
+以下为 2026-12-08 的浏览器运行截图；回看页使用合成测试记录，图片不代表真实用户数据或 AI 效果验收。
+
+**网页首页**
+
+![LUCID 网页测试版首页，桌面浏览器运行截图](docs/images/runtime/web/home-desktop.png)
+
+**回看记录**
+
+<img src="docs/images/runtime/web/review-mobile.png" alt="LUCID 网页回看页，合成测试记录" width="320">
+
+## iOS 原生运行参考
+
+原生工程和完整图集见 [apps/ios](apps/ios/README.md#原生运行截图)。下图是 2026-12-03 在 iPad 的 Swift Playgrounds 中运行的回看界面，展示侧栏、记录列表和详情。
+
+![LUCID 原生 iPad 回看界面，2026-12-03 历史运行截图](apps/ios/docs/images/runtime/review-ipad-20261203.png)
+
+这些原生截图来自 12 月 3 日和 5 日的旧版测试，部分入口后来改名为“陪你理理”。它们用于说明实际界面，不代表当前 0.9.2 已完成逐页真机验收。
+
+---
+
 > **原生工程已迁入（2026-12-09）**：从 [apps/ios](apps/ios/README.md) 打开 iOS 0.9.2（build 28）与运行说明。来源为 LUCID-IOS 的 `codex/native-peinilili-update`，快照 `fc24c171e4fb7b2568aaf66916cbbc702d476920`。以下早期正文保留为历史记录，原先“文档库不含工程”等描述以本迁移说明为准。
 
 > **开发体系入口（2026-12-07）**：[完整产品开发体系](docs/PRODUCT-DEVELOPMENT-SYSTEM.md)覆盖战略、研究、需求、设计、工程、验证、发布与运营。iOS 原生运行属于 D4，真机与试用属于 D5，商店发布属于 D6。下文早期版本、服务和 CI 状态均为对应日期的历史记录，不能直接视作当前实况。
