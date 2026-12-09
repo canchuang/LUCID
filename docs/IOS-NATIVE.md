@@ -1,5 +1,7 @@
 # LUCID 原生 iOS · 技术与实现基线
 
+> **原生工程已迁入（2026-12-09）**：从 [apps/ios](../apps/ios/README.md) 打开 iOS 0.9.2（build 28）与运行说明。来源为 LUCID-IOS 的 `codex/native-peinilili-update`，快照 `fc24c171e4fb7b2568aaf66916cbbc702d476920`。以下早期正文保留为历史记录，原先“文档库不含工程”等描述以本迁移说明为准。
+
 > **体系归属（2026-12-07）**：本文件归入 [完整产品开发体系](PRODUCT-DEVELOPMENT-SYSTEM.md) 的 D4 工程实现、D5 原生验证、D6 分发与发布、D7 维护。已有 SwiftUI 测试继续作为回归基础；下列版本、CI、AI 和订阅描述是历史快照，执行前需核对最新 SHA 与实测证据。
 >
 > 当前产品规则按 PRD 的 F17–F22 执行。本文旧会员深度回顾与多轮服务提案不作为当前开发依据；价格额度待专项决策。运行 Playgrounds 不等于完成真机验收、测试分发或 App Store 发布。

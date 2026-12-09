@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-09",
+  "sourceRepository": "canchuang/LUCID-IOS",
+  "sourceBranch": "codex/native-peinilili-update",
+  "sourceCommit": "fc24c171e4fb7b2568aaf66916cbbc702d476920",
+  "sourceVersion": "0.9.2 (28)",
+  "destinationRepository": "canchuang/LUCID",
+  "destinationPrefix": "apps/ios/",
+  "mode": "source snapshot, original history remains in source repository",
+  "files": [
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/.swiftpm/playgrounds/DocumentThumbnail.plist",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/.swiftpm/playgrounds/DocumentThumbnail.plist",
+      "gitBlobSHA": "417aeaf54a2fec2e63f70dc28357ebb165fcfa3e"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/.swiftpm/playgrounds/DocumentThumbnail.png",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/.swiftpm/playgrounds/DocumentThumbnail.png",
+      "gitBlobSHA": "06bbfb25ae275e0ad3020eac0ea16026b340589c"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Package.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Package.swift",
+      "gitBlobSHA": "ed1ec37f462ab05e45afa3eef81640d614183349"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/README.md",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/README.md",
+      "gitBlobSHA": "a3f40f8e39fd33ccda7026738569cb75979dac9a"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ClarificationModels.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ClarificationModels.swift",
+      "gitBlobSHA": "7c5a0651ce97db6d20bdd37becc53b679fb822be"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ClarificationViews.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ClarificationViews.swift",
+      "gitBlobSHA": "0f4e82fdb665c89107a31724bd1fabcaa461ad7d"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ClassificationFeedback.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ClassificationFeedback.swift",
+      "gitBlobSHA": "3be6d093bf731e3735dc241700773f4f9d1c11d9"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/CloudClarificationModels.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/CloudClarificationModels.swift",
+      "gitBlobSHA": "32d3e9a5932fc0eb7cabb63f574b1808c4c4d557"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/CloudClarificationViews.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/CloudClarificationViews.swift",
+      "gitBlobSHA": "d6b4164324fe825910de7c7388210af447c9b0a4"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/CloudIntelligence.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/CloudIntelligence.swift",
+      "gitBlobSHA": "2343571e4e9937e8357f2a10d57a2e75a5e5529a"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/DataAndAccountViews.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/DataAndAccountViews.swift",
+      "gitBlobSHA": "aa149d327ce08a14d1454d63284d477965aa9c26"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/GuessClarificationViews.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/GuessClarificationViews.swift",
+      "gitBlobSHA": "45b96b68c00fba3d048f7be4252af0b8f13cb901"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/HomeView.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/HomeView.swift",
+      "gitBlobSHA": "4f142471ece933695533eb8cdb142258414cb20b"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/IntelligenceModels.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/IntelligenceModels.swift",
+      "gitBlobSHA": "b9e58a7ca93df75bdbe3692e3f36051af91c3d54"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/LUCIDApp.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/LUCIDApp.swift",
+      "gitBlobSHA": "5e1ba94384162ad762fc789fac2010c6690b08cb"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/NativeIntelligence.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/NativeIntelligence.swift",
+      "gitBlobSHA": "ba200d725475420e668fb4b7c0b92fa672f9e820"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/NativeSidebar.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/NativeSidebar.swift",
+      "gitBlobSHA": "7d76b6f1677b12aa76613cb6223168e3a0e1c8a6"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/NeedAndDecisionViews.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/NeedAndDecisionViews.swift",
+      "gitBlobSHA": "196cea088ae91a2fbce56b04d01738b747639676"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/OnboardingAndPlus.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/OnboardingAndPlus.swift",
+      "gitBlobSHA": "521fd096027f4257d0d514614f6b7963973b61bb"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/OrganizedTakeawayViews.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/OrganizedTakeawayViews.swift",
+      "gitBlobSHA": "5fc53478968c87f5a07f7d2d2675764b318c63ca"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/RecordEditor.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/RecordEditor.swift",
+      "gitBlobSHA": "0cb98b9ce3b53b8fc49827e6c7404943b50a5390"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/RecordMaintenance.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/RecordMaintenance.swift",
+      "gitBlobSHA": "1f12c7f6a97010134eaa859ce3f5400340b8c0bf"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ReviewOverview.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ReviewOverview.swift",
+      "gitBlobSHA": "4d53c035b62a64ffbeacdfccfc267ae37c72ae81"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ReviewView.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ReviewView.swift",
+      "gitBlobSHA": "4036e1215a04ae8a58c796a20ed076dfd0da2726"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ThoughtStore.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ThoughtStore.swift",
+      "gitBlobSHA": "0c7667f21d3f68e90c90fb7555b363d6840e5d99"
+    },
+    {
+      "sourcePath": "LUCID-iOS-Home 2.swiftpm/Sources/AppModule/VoiceController.swift",
+      "destinationPath": "apps/ios/LUCID-iOS-Home 2.swiftpm/Sources/AppModule/VoiceController.swift",
+      "gitBlobSHA": "1c6217b65170f7fa00b95e27e29da59d8575de8b"
+    },
+    {
+      "sourcePath": "NativeValidation/Info.plist",
+      "destinationPath": "apps/ios/NativeValidation/Info.plist",
+      "gitBlobSHA": "e37cfb34a34bd6b51100396b9a661bb364d9b0fc"
+    },
+    {
+      "sourcePath": "NativeValidation/LUCID.xcodeproj/project.pbxproj",
+      "destinationPath": "apps/ios/NativeValidation/LUCID.xcodeproj/project.pbxproj",
+      "gitBlobSHA": "7d51cb443c8e961d70340d33b2aa9cb4e4d472c1"
+    },
+    {
+      "sourcePath": "NativeValidation/LUCID.xcodeproj/xcshareddata/xcschemes/RotationChecks.xcscheme",
+      "destinationPath": "apps/ios/NativeValidation/LUCID.xcodeproj/xcshareddata/xcschemes/RotationChecks.xcscheme",
+      "gitBlobSHA": "af1c662b82681d2e32485d4014ba7fec35809dd2"
+    },
+    {
+      "sourcePath": "NativeValidation/RotationChecks.swift",
+      "destinationPath": "apps/ios/NativeValidation/RotationChecks.swift",
+      "gitBlobSHA": "8b3a267b9e475f9f4571e6f5ce3cf436ab602cb1"
+    },
+    {
+      "sourcePath": "NativeValidation/StateChecks.swift",
+      "destinationPath": "apps/ios/NativeValidation/StateChecks.swift",
+      "gitBlobSHA": "246168de0177b66207bcb0e33d4ecd561c5afec5"
+    },
+    {
+      "sourcePath": "docs/AI-CLASSIFICATION-OPTIONS.md",
+      "destinationPath": "apps/ios/docs/AI-CLASSIFICATION-OPTIONS.md",
+      "gitBlobSHA": "eb9c9c018b4c2962695237c2396dfe4bf19b01e5"
+    },
+    {
+      "sourcePath": "docs/NATIVE-PRODUCT-FLOW-0.9.2.md",
+      "destinationPath": "apps/ios/docs/NATIVE-PRODUCT-FLOW-0.9.2.md",
+      "gitBlobSHA": "8a5e84e9eb06b4513214a24726e8467afa077e50"
+    },
+    {
+      "sourcePath": "docs/NATIVE-UI-UPDATE-HANDOVER.md",
+      "destinationPath": "apps/ios/docs/NATIVE-UI-UPDATE-HANDOVER.md",
+      "gitBlobSHA": "c9f25bcabccbb52f0bbac865fdab7951d022dd80"
+    },
+    {
+      "sourcePath": ".github/workflows/native-validation.yml",
+      "destinationPath": "apps/ios/.github/workflows/native-validation.yml",
+      "gitBlobSHA": "8c2fbc5e05f9b214bafebed2d449db7a027d2290"
+    }
+  ]
+}
