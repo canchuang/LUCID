@@ -1,5 +1,7 @@
 # LUCID · 把想法理清一点
 
+> **原生工程已迁入（2026-12-09）**：从 [apps/ios](apps/ios/README.md) 打开 iOS 0.9.2（build 28）与运行说明。来源为 LUCID-IOS 的 `codex/native-peinilili-update`，快照 `fc24c171e4fb7b2568aaf66916cbbc702d476920`。以下早期正文保留为历史记录，原先“文档库不含工程”等描述以本迁移说明为准。
+
 > **开发体系入口（2026-12-07）**：[完整产品开发体系](docs/PRODUCT-DEVELOPMENT-SYSTEM.md)覆盖战略、研究、需求、设计、工程、验证、发布与运营。iOS 原生运行属于 D4，真机与试用属于 D5，商店发布属于 D6。下文早期版本、服务和 CI 状态均为对应日期的历史记录，不能直接视作当前实况。
 
 

@@ -1,0 +1,52 @@
+name: Native iOS validation
+on:
+  push:
+    branches: [main, codex/full-native-flow, codex/meaningful-clarification]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: native-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: xcodebuild -version
+      - name: State and migration checks
+        run: |
+          xcrun swiftc -parse-as-library -swift-version 5 \
+            'LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ClarificationModels.swift' \
+            'LUCID-iOS-Home 2.swiftpm/Sources/AppModule/IntelligenceModels.swift' \
+            'LUCID-iOS-Home 2.swiftpm/Sources/AppModule/ThoughtStore.swift' \
+            NativeValidation/StateChecks.swift -o "$RUNNER_TEMP/lucid-state-checks"
+          "$RUNNER_TEMP/lucid-state-checks"
+      - name: Build iOS simulator app
+        run: |
+          set -o pipefail
+          xcodebuild -project NativeValidation/LUCID.xcodeproj -target LUCID \
+            -sdk iphonesimulator -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO build | tee "$RUNNER_TEMP/lucid-build.log"
+      - name: iPad rotation and tap checks
+        run: |
+          set -o pipefail
+          SIMULATOR_ID=$(xcrun simctl list devices available -j | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(x["udid"] for runtime,group in d["devices"].items() if "iOS-26" in runtime for x in group if x["name"].startswith("iPad")))')
+          xcodebuild test -project NativeValidation/LUCID.xcodeproj -scheme RotationChecks \
+            -destination "platform=iOS Simulator,id=$SIMULATOR_ID" -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO -resultBundlePath "$RUNNER_TEMP/rotation-checks.xcresult" \
+            | tee "$RUNNER_TEMP/lucid-rotation.log"
+      - name: Preserve validation results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-validation-${{ github.run_id }}
+          retention-days: 3
+          path: |
+            ${{ runner.temp }}/lucid-build.log
+            ${{ runner.temp }}/lucid-rotation.log
+            ${{ runner.temp }}/rotation-checks.xcresult
