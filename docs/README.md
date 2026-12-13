@@ -1,55 +1,34 @@
-# LUCID 项目文档
+# LUCID · 产品与设计
 
-> **先读 [完整产品开发体系](PRODUCT-DEVELOPMENT-SYSTEM.md)**，再按阶段查阅专题文档。iOS 是 D4–D7 的原生实施与交付分支；以下旧版“四步”是历史阅读顺序，不代表完整生命周期。历史开发状态以各段注明日期为准。
+[项目首页](../README.md) · [开发体系](PRODUCT-DEVELOPMENT-SYSTEM.md) · [工程指南](../apps/ios/README.md)
 
+想了解一次整理如何开始、如何结束，以及用户下次回来会看到什么，可以从[使用流程](../apps/ios/docs/NATIVE-PRODUCT-FLOW-0.9.2.md)读起。
 
-> 维护说明（2026-12-02）：以下保留原有小程序方案及其版本记录，正文直接展示。原生 iOS 内容在文末独立补充，两端方案并列维护；原文中的开发状态描述按对应版本理解。
+## 产品与体验
 
+| 主题 | 阅读入口 |
+| --- | --- |
+| 用户与场景 | [目标与范围](GOALS.md) · [产品需求](PRD.md) |
+| 页面与操作 | [信息架构](INFORMATION-ARCHITECTURE.md) · [交互与视觉](UX-DESIGN.md) · [图标审查](LUCID-IA-functions-and-icon-audit-v1.md) |
+| 从记录到收尾 | [分类与收束](LUCID-分类引导与收束方案-v1.md) · [分类选项](../apps/ios/docs/AI-CLASSIFICATION-OPTIONS.md) |
+| 设计依据 | [设计心理学与九项验收](DESIGN-PSYCHOLOGY-2026-12-05.md) · [研究与会员方案](LUCID-clarity-research-and-premium-v1.md) · [参考来源](REFERENCES.md) |
 
-版本 v0.2 · 2026-11-27。当前为产品、设计与技术规划，尚未实现应用。
+## 工程与交付
 
-按本次四步需求阅读：
+| 主题 | 阅读入口 |
+| --- | --- |
+| 开发与决策 | [从用户研究到发布运营](PRODUCT-DEVELOPMENT-SYSTEM.md) · [决策记录](DECISIONS.md) |
+| 客户端 | [源码与运行](../apps/ios/README.md) · [界面实现](../apps/ios/docs/NATIVE-UI-UPDATE-HANDOVER.md) |
+| 数据与平台 | [技术架构与小程序方案](ARCHITECTURE.md) · [iOS 技术沿革](IOS-NATIVE.md) |
+| 质量 | [验收标准](VALIDATION.md) · [状态与旋转检查](../apps/ios/NativeValidation) |
 
-1. [PRD](PRD.md)：定位、用户、流程、功能范围与验收。
-2. [目标](GOALS.md)：优先级、价值假设、指标与里程碑。
-3. [技术架构](ARCHITECTURE.md)：技术栈、数据模型、存储与恢复。
-4. [信息架构](INFORMATION-ARCHITECTURE.md)：导航、页面、分类与状态。
+需求以 PRD 的修订记录为准，客户端行为以对应版本的代码为准。研究指标、订阅方案与构建记录各自注明适用范围。
 
-配套资料：
+<details>
+<summary>版本与工程沿革</summary>
 
-- [UI 与交互规范](UX-DESIGN.md)
-- [需求与验收计划](VALIDATION.md)
-- [决策与开放问题](DECISIONS.md)
-- [参考来源](REFERENCES.md)
+- [工程路径与来源](IOS-MIGRATION-2026-12-09.md)
+- [配色、草稿与卡片交互](LUCID-iOS-v0.8.0-update.md)
+- [产品范围与会员设计](UPDATE-2026-11-28.md)
 
-[返回项目首页](../README.md)
-
-## 原生 iOS 补充入口
-
-原有四步阅读顺序与配套资料保持完整。新增原生 iOS 内容与小程序方案并列，不替换原文、不放入折叠区。
-
-- [原生 iOS 技术、实现与 iPad 运行说明](IOS-NATIVE.md)
-- 各专题文末的「原生 iOS 补充」：独立说明原生范围、技术、交互与验证。
-
-## 其他已同步资料
-
-- [2026-11-28 版本衔接](UPDATE-2026-11-28.md)
-- [会员研究与订阅方案](LUCID-clarity-research-and-premium-v1.md)
-- [信息架构、功能与图标审查](LUCID-IA-functions-and-icon-audit-v1.md)
-- [分类引导与收束方案](LUCID-分类引导与收束方案-v1.md)
-
-会员方案、原型与测试结果分别维护；设备 AI 仍依系统可用条件，云端服务和真实购买尚未完成。
-
-
-## 原生 iOS 版本更新记录
-
-- [v0.8.0 (10)：配色、新建/续接、多草稿、整卡点击](LUCID-iOS-v0.8.0-update.md)
-
-更新说明保留生成时状态；最新核验见 [原生说明](IOS-NATIVE.md) 与 [验收记录](VALIDATION.md)。原生试用 PR 尚未合并，小程序方案及原有阅读顺序保持不变。
-
-
-## 设计心理学应用（2026-12-05）
-
-- [设计心理学应用方案：来源、页面改法与 DP01–DP09 验收](DESIGN-PSYCHOLOGY-2026-12-05.md)
-
-本轮将视频启发纳入设计规范；重点为减少重复填写、真实进度、先提供价值与用户确认。状态为待实现／待验证，不改变原有技术栈与版本记录。
+</details>
