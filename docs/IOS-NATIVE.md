@@ -1,22 +1,17 @@
-# LUCID 原生 iOS · 技术与实现基线
+# LUCID · iOS 技术沿革
 
-> **原生工程已迁入（2026-12-09）**：从 [apps/ios](../apps/ios/README.md) 打开 iOS 0.9.2（build 28）与运行说明。来源为 LUCID-IOS 的 `codex/native-peinilili-update`，快照 `fc24c171e4fb7b2568aaf66916cbbc702d476920`。以下早期正文保留为历史记录，原先“文档库不含工程”等描述以本迁移说明为准。
+[客户端工程与运行指南](../apps/ios/README.md) · [迁移记录](IOS-MIGRATION-2026-12-09.md) · [产品开发体系](PRODUCT-DEVELOPMENT-SYSTEM.md)
 
-> **体系归属（2026-12-07）**：本文件归入 [完整产品开发体系](PRODUCT-DEVELOPMENT-SYSTEM.md) 的 D4 工程实现、D5 原生验证、D6 分发与发布、D7 维护。已有 SwiftUI 测试继续作为回归基础；下列版本、CI、AI 和订阅描述是历史快照，执行前需核对最新 SHA 与实测证据。
->
-> 当前产品规则按 PRD 的 F17–F22 执行。本文旧会员深度回顾与多轮服务提案不作为当前开发依据；价格额度待专项决策。运行 Playgrounds 不等于完成真机验收、测试分发或 App Store 发布。
-
-
-同步日期：2026-12-02（北京时间）。文档版本：原生基线 v1。
+下文记录 2026-12-02 的工程基线与后续版本差异。构建结果仅适用于对应提交。分类规则参见 [PRD](PRD.md) F17–F22，会员研究中的价格与额度仅供方案比较。
 
 ## 1. 范围与事实来源
 
-本文将「原生 iOS 项目推进」「液态玻璃导航栏」对话中的已确认方向与实际代码对齐。当前推进独立的 iOS / iPadOS App，目标是完成可用流程并准备 App Store 发布；目标不代表已上架。微信小程序的产品与技术方案完整保留，与本原生实现并列维护；TypeScript、WXML、WXSS 及微信存储用于小程序，Swift / SwiftUI 与原生持久化用于 iOS，两者不互相替代。
+本文将「iOS 项目推进」「液态玻璃导航栏」对话中的已确认方向与实际代码对齐。当前推进独立的 iOS / iPadOS App，目标是完成可用流程并准备 App Store 发布；目标不代表已上架。微信小程序的产品与技术方案完整保留，与本 iOS 实现并列维护；TypeScript、WXML、WXSS 及微信存储用于小程序，Swift / SwiftUI 与 iOS 持久化用于 iOS，两者不互相替代。
 
 | 项目 | 本轮核验值 |
 | --- | --- |
 | 产品与设计文档 | canchuang/LUCID（本仓库） |
-| 原生实现 | [canchuang/LUCID-IOS](https://github.com/canchuang/LUCID-IOS) |
+| iOS 实现 | [canchuang/LUCID-IOS](https://github.com/canchuang/LUCID-IOS) |
 | 代码基线 | main，提交 [34546fb5a5feae07bc44af507106914a00bb839f](https://github.com/canchuang/LUCID-IOS/commit/34546fb5a5feae07bc44af507106914a00bb839f) |
 | 应用版本 | 0.7.1 (9)，来自 Package.swift |
 | 工程目录 | LUCID-iOS-Home 2.swiftpm |
@@ -28,7 +23,7 @@
 
 ## 2. 技术栈与模块
 
-| 层 | 当前原生选择 | 主要源码 |
+| 层 | 当前 iOS 选择 | 主要源码 |
 | --- | --- | --- |
 | 工程与语言 | Swift Package App；swift-tools-version 5.9；Swift 5 语言模式；无第三方依赖 | Package.swift |
 | UI 与状态 | SwiftUI、SF Symbols；UIKit 语义颜色桥接；Combine ObservableObject / @Published；@StateObject / environmentObject；@MainActor | LUCIDApp.swift、ThoughtStore.swift |
@@ -59,7 +54,7 @@
 
 ## 4. iOS 26 视觉与兼容
 
-优先使用系统玻璃材质、系统按压响应、原生弹窗与 SF Symbols，正文卡片保留清晰背景。iOS 17–18 回退系统按钮、regularMaterial 与 safeAreaInset；降低透明度时用实色。深浅模式、动态字号、减少动态效果都属于验收范围。原生当前使用系统字体；OPPO Sans 4.0 的文件和分发许可、正式图标尚待补充。
+优先使用系统玻璃材质、系统按压响应、系统弹窗与 SF Symbols，正文卡片保留清晰背景。iOS 17–18 回退系统按钮、regularMaterial 与 safeAreaInset；降低透明度时用实色。深浅模式、动态字号、减少动态效果都属于验收范围。iOS 当前使用系统字体；OPPO Sans 4.0 的文件和分发许可、正式图标尚待补充。
 
 大窗口侧栏按场景分组，中间可滚动，设置、帮助、账户和 Plus 位于底部。源码说明：固定侧栏需常规宽度/字号，且窗口至少 900pt × 600pt；回看工作区宽于约 820pt 时可列表与详情并排。以上是当前布局条件，不是所有 iPad 的固定机型规则。旋转保持同一个导航容器，验证菜单与弹窗的可点击性。
 
@@ -83,7 +78,7 @@ JSON 备份格式为 `LUCID-native-backup`，version 1，包含记录、历史�
 
 ### 设备 AI
 
-原生代码已调用 Foundation Models 的结构化生成，主要用于分类核对和决策候选。可用条件包括 iOS / iPadOS 26、Apple Intelligence 支持的设备与地区、已开启、模型就绪且本次语言受支持。当前用户设备曾显示地区不提供 Apple 智能；App 无法强制开启，以系统运行时报告为准。
+iOS 代码已调用 Foundation Models 的结构化生成，主要用于分类核对和决策候选。可用条件包括 iOS / iPadOS 26、Apple Intelligence 支持的设备与地区、已开启、模型就绪且本次语言受支持。当前用户设备曾显示地区不提供 Apple 智能；App 无法强制开启，以系统运行时报告为准。
 
 核对对象是表达类型，不是真实事件真假或感受对错。混合输入允许多类；无法判断不判错；引用必须逐字来自本次原文，保留否定词。单次最多 1,200 字，可只核对原文中的一句；修改原文、切换片段或草稿后，旧异步结果不得覆盖新内容。模型不可用仍能手动完成主流程。
 
@@ -93,7 +88,7 @@ JSON 备份格式为 `LUCID-native-backup`，version 1，包含记录、历史�
 
 ## 7. 会员与上架
 
-当前 Plus 为月付/年付方案预览，没有真实购买、发放额度、恢复购买、账号登录或云同步。拟定 ¥15/月、¥128/年，Plus 每会员月 60 次 AI 澄清与 4 次深度回顾；这些是沿用的产品方案，不是已配置的 App Store Connect 商品或生效权益。首次/免费试用额度见历史会员提案，不作为原生已运行扣次规则。
+当前 Plus 为月付/年付方案预览，没有真实购买、发放额度、恢复购买、账号登录或云同步。拟定 ¥15/月、¥128/年，Plus 每会员月 60 次 AI 澄清与 4 次深度回顾；这些是沿用的产品方案，不是已配置的 App Store Connect 商品或生效权益。首次/免费试用额度见历史会员提案，不作为 iOS 已运行扣次规则。
 
 上线前仍需：正式图标、字体分发许可（如使用）、运营/支持联系方式、隐私政策与条款、开发者签名及 App Store Connect 配置、订阅商品与 StoreKit 交易/恢复/到期处理、AI 服务和额度协议（如启用）、真实设备验收与审核材料。App Store 上架是目标，当前不宣称已提交、获批或可购买。
 
@@ -102,7 +97,7 @@ JSON 备份格式为 `LUCID-native-backup`，version 1，包含记录、历史�
 | 内容 | 本轮能确认的证据 | 不能推出的结论 |
 | --- | --- | --- |
 | 版本与平台 | Package.swift 为 0.7.1 (9)、iOS 17、pad/phone | 不等于已在所有系统运行 |
-| 原生流程、保存、语音与设备 AI | 已读取 README 与关键实现文件 | 不等于真机语音、AI 质量和数据故障全部通过 |
+| iOS 流程、保存、语音与设备 AI | 已读取 README 与关键实现文件 | 不等于真机语音、AI 质量和数据故障全部通过 |
 | 自动检查 | 存在 NativeValidation 与 workflow | 有测试文件不等于测试成功 |
 | 主分支最新 CI | [run 46673681731](https://github.com/canchuang/LUCID-IOS/actions/runs/46673681731)：completed / failure；validate job cancelled，返回 steps 为空 | 不能写成本次全量编译、迁移或旋转测试通过，也不能仅凭此断定代码编译错误 |
 | AI、云服务与付费 | 设备模型接入；云服务、真实购买仍未开放 | 不等于 GPT、订阅商品或 Plus 服务已上线 |
@@ -113,7 +108,7 @@ JSON 备份格式为 `LUCID-native-backup`，version 1，包含记录、历史�
 
 以下链接固定到本轮读取的实现提交，避免后续 main 变化导致状态漂移：
 
-- [原生 README 与运行说明](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/README.md)
+- [iOS README 与运行说明](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/README.md)
 - [Package.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Package.swift)
 - [ThoughtStore.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Sources/AppModule/ThoughtStore.swift)
 - [NativeIntelligence.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Sources/AppModule/NativeIntelligence.swift)
@@ -132,7 +127,7 @@ JSON 备份格式为 `LUCID-native-backup`，version 1，包含记录、历史�
 
 ## 11. v0.8.0 (10) 试用增量与同步核验
 
-本文所附 v0.8.0 更新按生成时的 `ec7556c0ae0295c9bd8eafa06451f6df877f586e` 快照归档；原生 [PR #2](https://github.com/canchuang/LUCID-IOS/pull/2) 同步时仍未合并，头提交已推进到 `70f8ed9a0acb999f823a76bd839f78338185c446`。不可把这份快照直接称为原生 main 的当前实现。
+本文所附 v0.8.0 更新按生成时的 `ec7556c0ae0295c9bd8eafa06451f6df877f586e` 快照归档；历史 [PR #2](https://github.com/canchuang/LUCID-IOS/pull/2) 同步时仍未合并，头提交已推进到 `70f8ed9a0acb999f823a76bd839f78338185c446`。不可把这份快照直接称为LUCID-IOS main 的当前实现。
 
 本节追加上传文档的信息，前文 0.7.1 / `34546fb` 仍是其注明的 main 核验基线。
 

@@ -1,16 +1,17 @@
 # LUCID 技术架构
 
-> 维护说明（2026-12-02）：以下保留原有小程序方案及其版本记录，正文直接展示。原生 iOS 内容在文末独立补充，两端方案并列维护；原文中的开发状态描述按对应版本理解。
+[文档导航](README.md) · [客户端工程](../apps/ios/README.md) · [开发体系](PRODUCT-DEVELOPMENT-SYSTEM.md)
 
+微信小程序采用 TypeScript、WXML 与 WXSS，覆盖手机、平板和电脑窗口。iOS 客户端使用 SwiftUI。两端分别管理本地数据。
 
-版本 v0.2 · 2026-11-27。用户已明确微信小程序优先，支持电脑、平板和手机，重视流畅性。本版替代 v0.1 的 PWA 实施方案；尚未建立应用工程。
+小程序方案基线 · 2026-11-27
 
 ## 1. 平台与技术决策
 
 | 层 | 首版选择 | 原因与边界 |
 | --- | --- | --- |
-| 客户端 | 原生微信小程序 + TypeScript | 聚焦微信，无跨平台运行时；类型约束用于领域规则 |
-| 界面 | WXML + WXSS + 少量自建组件 | 原生 Page/Component；避免 web-view 套网页与整套大型组件库 |
+| 客户端 | 微信小程序 + TypeScript | 聚焦微信，无跨平台运行时；类型约束用于领域规则 |
+| 界面 | WXML + WXSS + 少量自建组件 | 微信 Page/Component；避免 web-view 套网页与整套大型组件库 |
 | 渲染 | WebView 作为兼容基线 | 先完成各客户端兼容测试；Skyline 只在后续能力检测与对照测试证明收益后局部评估 |
 | 构建与调试 | 微信开发者工具 TS 模板、tsc 类型检查 | 工程创建时固定依赖、基础库和工具版本 |
 | 导航 | 小程序页面栈，navigateTo/navigateBack/switchTab | 两个主入口；页面参数只用随机 ID，不带正文 |
@@ -24,7 +25,7 @@
 | 发布 | 微信开发者工具预览、体验版、审核发布 | 需项目 AppID 和主体权限；本轮不上传体验版、不提交审核 |
 | 后端、AI、额外账号 | 首版不引入 | 无正文上传或自动同步；微信本身的服务和诊断边界需如实说明 |
 
-选择原生是针对当前范围的工程判断，并非已测得比 Taro/uni-app 更快。若以后明确需要 H5 或其他小程序渠道，再评估跨平台框架。微信官方示例展示了 resizable、分包与按需组件注入配置，但示例不能代替 LUCID 的兼容性或性能实测。[R11]
+直接使用微信框架是针对当前范围的工程判断，并非已测得比 Taro/uni-app 更快。若以后明确需要 H5 或其他小程序渠道，再评估跨平台框架。微信官方示例展示了 resizable、分包与按需组件注入配置，但示例不能代替 LUCID 的兼容性或性能实测。[R11]
 
 ## 2. 模块与三端布局
 
@@ -213,17 +214,17 @@ JSON 为恢复格式：appId=lucid、exportVersion=1、exportedAt、cards/sessio
 
 ---
 
-## 原生 iOS 补充（2026-12-02）
+## iOS 工程基线 · 2026-12-02
 
-本节单独记录原生 iOS / iPadOS 的技术与实现，不替换上文小程序方案。核验基线为 LUCID-IOS main `34546fb5a5feae07bc44af507106914a00bb839f`，应用版本 0.7.1 (9)。完整实现、运行方法及证据见 [IOS-NATIVE](IOS-NATIVE.md)。
+本节单独记录 iOS / iPadOS 的技术与实现，不替换上文小程序方案。核验基线为 LUCID-IOS main `34546fb5a5feae07bc44af507106914a00bb839f`，应用版本 0.7.1 (9)。完整实现、运行方法及证据见 [IOS-NATIVE](IOS-NATIVE.md)。
 
-### 原生技术栈
+### iOS 技术栈
 
 | 层 | 当前实现 | 边界 |
 | --- | --- | --- |
 | 语言与工程 | Swift；swift-tools-version 5.9；Swift 5 语言模式；Swift Package App（.swiftpm） | 不等于已固定编译器为 Swift 5.9；无第三方依赖 |
 | 界面与状态 | SwiftUI；SF Symbols；少量 UIKit 桥接；Combine ObservableObject / @Published；@MainActor ThoughtStore | 未采用 React Native、Flutter 或网页容器 |
-| 系统与工具 | iOS / iPadOS 17.0 起；iPhone、iPad；Swift Playgrounds 4.7+ 且含 iOS 26 SDK | 运行系统最低版本与编译 SDK 分开；不宣称支持原生 Android / Windows |
+| 系统与工具 | iOS / iPadOS 17.0 起；iPhone、iPad；Swift Playgrounds 4.7+ 且含 iOS 26 SDK | 运行系统最低版本与编译 SDK 分开；不宣称支持Android / Windows |
 | 导航与适配 | NavigationSplitView、NavigationStack、sheet；依可用宽高和字号切换 | 横竖屏保持导航容器；真机旋转仍需验收 |
 | iOS 26 视觉 | glassEffect、GlassEffectContainer、glass / glassProminent、safeAreaBar | iOS 17–18 使用系统按钮、regularMaterial 与 safeAreaInset；降低透明度使用实色 |
 | 数据 | UserDefaults + JSONEncoder / JSONDecoder；@AppStorage 保存外观 | 当前未用 SwiftData、Core Data、CloudKit 或应用级加密 |
@@ -246,16 +247,16 @@ SwiftUI 视图 → ThoughtStore → Codable 模型 → UserDefaults。草稿包�
 Plus 仅方案预览，未接 StoreKit 购买、云账号、云同步或额度服务。未来云模型通过业务后端调用，厂商密钥不放客户端；具体服务和协议尚未确定。
 
 
-### v0.8.0 原生技术架构增量
+### v0.8.0 iOS 技术架构增量
 
-本文所附 v0.8.0 更新按生成时的 `ec7556c0ae0295c9bd8eafa06451f6df877f586e` 快照归档；原生 [PR #2](https://github.com/canchuang/LUCID-IOS/pull/2) 同步时仍未合并，头提交已推进到 `70f8ed9a0acb999f823a76bd839f78338185c446`。不可把这份快照直接称为原生 main 的当前实现。
+本文所附 v0.8.0 更新按生成时的 `ec7556c0ae0295c9bd8eafa06451f6df877f586e` 快照归档；历史 [PR #2](https://github.com/canchuang/LUCID-IOS/pull/2) 同步时仍未合并，头提交已推进到 `70f8ed9a0acb999f823a76bd839f78338185c446`。不可把这份快照直接称为LUCID-IOS main 的当前实现。
 
-以下仅追加原生 iOS 的增量，原小程序、Web、服务端与其他技术规划按原版本保留。完整说明见 [v0.8.0 更新记录](LUCID-iOS-v0.8.0-update.md)。
+以下仅追加 iOS 的增量，原小程序、Web、服务端与其他技术规划按原版本保留。完整说明见 [v0.8.0 更新记录](LUCID-iOS-v0.8.0-update.md)。
 
 | 层级 | 当前实现与本次变化 |
 | --- | --- |
-| 应用与界面 | Swift / SwiftUI 原生工程；最低运行系统 iOS / iPadOS 17，无第三方依赖。 |
-| 原生视觉 | iOS 26 使用系统玻璃能力；旧系统回退；本次集中调整 `Theme` 与分类语义色。 |
+| 应用与界面 | Swift / SwiftUI 工程；最低运行系统 iOS / iPadOS 17，无第三方依赖。 |
+| iOS 视觉 | iOS 26 使用系统玻璃能力；旧系统回退；本次集中调整 `Theme` 与分类语义色。 |
 | 导航与交互 | 沿用 `NavigationSplitView`、`NavigationStack` 和系统 sheet；本次增加草稿列表与整卡点击。 |
 | 状态管理 | `ThoughtStore` 使用 `ObservableObject` / `@Published` 管理输入、整理流程、记录及保留草稿。 |
 | 本地持久化 | `Codable` / JSON / `UserDefaults`；本次扩展工作区以容纳多条未完成草稿。 |

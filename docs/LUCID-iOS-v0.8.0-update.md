@@ -1,8 +1,8 @@
-# LUCID 原生 iOS 更新说明 · v0.8.0
+# LUCID iOS 更新说明 · v0.8.0
 
 更新日期：2026-12-02  
 版本：`0.8.0 (10)`  
-原生代码仓库：<https://github.com/canchuang/LUCID-IOS>  
+历史代码仓库见 [LUCID-IOS](https://github.com/canchuang/LUCID-IOS)。
 工程：`LUCID-iOS-Home 2.swiftpm`  
 试用分支：`codex/meaningful-clarification`  
 最新提交：`ec7556c0ae0295c9bd8eafa06451f6df877f586e`  
@@ -65,7 +65,7 @@ Pull Request：<https://github.com/canchuang/LUCID-IOS/pull/2>
 
 深色模式使用分别适配的文字、选中填充与浅底色；选中状态继续保留勾选提示。
 
-沿用已有 iOS 26 原生玻璃按钮、底栏和安全区布局；旧系统保留材质与按钮回退。动态字号、减少动态效果和降低透明度的适配继续保留。
+沿用已有 iOS 26 系统玻璃按钮、底栏和安全区布局；旧系统保留材质与按钮回退。动态字号、减少动态效果和降低透明度的适配继续保留。
 
 ## 4. 草稿保存与兼容逻辑
 
@@ -94,12 +94,12 @@ Pull Request：<https://github.com/canchuang/LUCID-IOS/pull/2>
 
 ## 5. 技术架构增量
 
-本节可追加到原技术架构的「原生 iOS」章节。保留原文档中的小程序、Web、服务端及其他技术规划，不以本节替换整个项目技术栈。
+本节可追加到原技术架构的「iOS」章节。保留原文档中的小程序、Web、服务端及其他技术规划，不以本节替换整个项目技术栈。
 
 | 层级 | 当前实现与本次变化 |
 | --- | --- |
-| 应用与界面 | Swift / SwiftUI 原生工程；最低运行系统 iOS / iPadOS 17，无第三方依赖。 |
-| 原生视觉 | iOS 26 使用系统玻璃能力；旧系统回退；本次集中调整 `Theme` 与分类语义色。 |
+| 应用与界面 | Swift / SwiftUI 工程；最低运行系统 iOS / iPadOS 17，无第三方依赖。 |
+| iOS 视觉 | iOS 26 使用系统玻璃能力；旧系统回退；本次集中调整 `Theme` 与分类语义色。 |
 | 导航与交互 | 沿用 `NavigationSplitView`、`NavigationStack` 和系统 sheet；本次增加草稿列表与整卡点击。 |
 | 状态管理 | `ThoughtStore` 使用 `ObservableObject` / `@Published` 管理输入、整理流程、记录及保留草稿。 |
 | 本地持久化 | `Codable` / JSON / `UserDefaults`；本次扩展工作区以容纳多条未完成草稿。 |
@@ -161,4 +161,4 @@ Pull Request：<https://github.com/canchuang/LUCID-IOS/pull/2>
 
 建议将本文作为新增文件保存到 `docs/updates/native-ios-v0.8.0.md`，再从 README 或更新记录链接到它。
 
-如需更新现有技术架构，追加第 5 节至原生 iOS 章节，保留既有技术栈与规划，并明确区分已实现内容和待接入服务。本文用于手动同步，本次未向 `canchuang/LUCID` 文档库写入或覆盖文件。
+如需更新现有技术架构，追加第 5 节至 iOS 章节，保留既有技术栈与规划，并明确区分已实现内容和待接入服务。本文用于手动同步，本次未向 `canchuang/LUCID` 文档库写入或覆盖文件。

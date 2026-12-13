@@ -1,9 +1,10 @@
 # LUCID 参考来源与证据边界
 
-> 维护说明（2026-12-02）：以下保留原有小程序方案及其版本记录，正文直接展示。原生 iOS 内容在文末独立补充，两端方案并列维护；原文中的开发状态描述按对应版本理解。
+[文档导航](README.md) · [客户端工程](../apps/ios/README.md) · [开发体系](PRODUCT-DEVELOPMENT-SYSTEM.md)
 
+首轮资料核查于 2026-11-27。产品设计与指标由项目团队提出。
 
-核查日期：2026-11-27（北京时间）。仅列本轮实际查阅的主要来源。文档中的设计方案和数字目标是项目建议，并非来源对本产品的认可。
+小程序方案基线 · 2026-11-27
 
 | 编号 | 来源 | 用于本项目的内容 | 证据限制 |
 | --- | --- | --- | --- |
@@ -32,18 +33,18 @@ R4–R7、R9 仅保留为v0.1 Web方案背景，不再作为首版微信工程�
 - **R11**：[微信官方 miniprogram-demo app.json](https://github.com/wechat-miniprogram/miniprogram-demo/blob/master/miniprogram/app.json)。实际查阅其 resizable、分包、lazyCodeLoading 与渲染配置；只能证明示例配置，不能证明 LUCID 已适配或已达性能目标。
 - **R12**：[Taro 维护方全局配置文档](https://docs.taro.zone/docs/3.x/app-config)。检索摘要说明 resizable 的大屏窗口/旋转配置；本轮正文抓取超时，故仅作辅助，正式开发需再次核对微信基础库和客户端能力。没有因此选择 Taro。
 
-微信开发者官网本轮无法成功读取具体页面，因此原生存储协议、渲染基线、性能数字均明确写为工程设计/待验证项；不以社区转载替代官方兼容表，不声称已核实全部API在各端一致。正式工程创建前按开发者工具与当前微信官方文档确认各API可用性。
+微信开发者官网本轮无法成功读取具体页面，因此微信存储协议、渲染基线、性能数字均明确写为工程设计/待验证项；不以社区转载替代官方兼容表，不声称已核实全部API在各端一致。正式工程创建前按开发者工具与当前微信官方文档确认各API可用性。
 
 ---
 
-## 原生 iOS 补充（2026-12-02）
+## iOS 工程基线 · 2026-12-02
 
-本节单独记录原生 iOS / iPadOS 的技术与实现，不替换上文小程序方案。核验基线为 LUCID-IOS main `34546fb5a5feae07bc44af507106914a00bb839f`，应用版本 0.7.1 (9)。完整实现、运行方法及证据见 [IOS-NATIVE](IOS-NATIVE.md)。
+本节单独记录 iOS / iPadOS 的技术与实现，不替换上文小程序方案。核验基线为 LUCID-IOS main `34546fb5a5feae07bc44af507106914a00bb839f`，应用版本 0.7.1 (9)。完整实现、运行方法及证据见 [IOS-NATIVE](IOS-NATIVE.md)。
 
 | 编号 | 来源 | 可支持的内容 | 不能支持的结论 |
 | --- | --- | --- | --- |
 | N1 | [Package.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Package.swift) | 版本 0.7.1 (9)、iOS 17、pad/phone、语言模式、权限声明、Bundle ID | 不证明编译或上架成功 |
-| N2 | [原生 README](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/README.md) | 流程说明、Playgrounds / Working Copy 运行方式、版本演进与边界 | 自述的验收计划不自动变为通过结果 |
+| N2 | [iOS README](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/README.md) | 流程说明、Playgrounds / Working Copy 运行方式、版本演进与边界 | 自述的验收计划不自动变为通过结果 |
 | N3 | [ThoughtStore.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Sources/AppModule/ThoughtStore.swift) | UserDefaults JSON、草稿/历史、导入合并、读取失败保护的实现 | 不证明磁盘失败回执、跨键事务或大规模性能 |
 | N4 | [NativeIntelligence.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Sources/AppModule/NativeIntelligence.swift) | Foundation Models 调用、可用性检测、结构化输出、1,200 字限制 | 不证明用户地区可用或模型语义准确率 |
 | N5 | [VoiceController.swift](https://github.com/canchuang/LUCID-IOS/blob/34546fb5a5feae07bc44af507106914a00bb839f/LUCID-iOS-Home%202.swiftpm/Sources/AppModule/VoiceController.swift) | 中文设备端 Speech / AVAudioEngine、权限、180 秒与停止逻辑 | 不证明真机识别质量和全部中断场景通过 |
@@ -53,7 +54,7 @@ R4–R7、R9 仅保留为v0.1 Web方案背景，不再作为首版微信工程�
 
 近期对话提供用户方向与约束，具体技术和版本以本轮源码为准；不同日期的助手输出不当成测试证书。官方 API 链接沿用实现仓库中的参考，本轮未据此重新发布系统支持范围或上架政策结论。
 
-完整源文件索引和运行方式见 [IOS-NATIVE](IOS-NATIVE.md)；会员研究、图标与分类提案是设计来源，不是付费、录音或原生连线已运行的证据。
+完整源文件索引和运行方式见 [IOS-NATIVE](IOS-NATIVE.md)；会员研究、图标与分类提案是设计来源，不是付费、录音或 iOS 连线已运行的证据。
 
 ## 设计心理学来源（2026-12-05）
 
