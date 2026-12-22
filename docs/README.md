@@ -8,6 +8,7 @@
 
 | 主题 | 阅读入口 |
 | --- | --- |
+| 介绍与传播 | [产品故事、宣传文案与分享原则](LUCID-Product-Stories.md) |
 | 用户与场景 | [目标与范围](GOALS.md) · [产品需求](PRD.md) |
 | 页面与操作 | [信息架构](INFORMATION-ARCHITECTURE.md) · [交互与视觉](UX-DESIGN.md) · [图标审查](LUCID-IA-functions-and-icon-audit-v1.md) |
 | 从记录到收尾 | [分类与收束](LUCID-分类引导与收束方案-v1.md) · [分类选项](../apps/ios/docs/AI-CLASSIFICATION-OPTIONS.md) |
@@ -32,3 +33,4 @@
 - [产品范围与会员设计](UPDATE-2026-11-28.md)
 
 </details>
+
