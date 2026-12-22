@@ -1,8 +1,8 @@
 # LUCID · 把想法理清一点
 
-LUCID 是一款轻量思维整理工具。写下挂心的事，分清发生了什么、自己有什么感受、哪些还只是猜测，再决定下一步。
+**越想越乱的时候，陪你理一理。** 有件事翻来覆去想不通，就写下来或说一遍。看看哪些事已经发生，哪些还只是担心，再决定要做点什么，还是先放下。
 
-[产品与设计](docs/README.md) · [iPhone 与 iPad](apps/ios/README.md) · [开发体系](docs/PRODUCT-DEVELOPMENT-SYSTEM.md)
+[产品故事](docs/LUCID-Product-Stories.md) · [产品与设计](docs/README.md) · [iPhone 与 iPad](apps/ios/README.md) · [开发体系](docs/PRODUCT-DEVELOPMENT-SYSTEM.md)
 
 ## 一条迟迟没等到的回复
 
@@ -34,3 +34,4 @@ LUCID 是一款轻量思维整理工具。写下挂心的事，分清发生了�
 ---
 
 [使用流程](apps/ios/docs/NATIVE-PRODUCT-FLOW-0.9.2.md) · [交互规范](docs/UX-DESIGN.md) · [工程指南](apps/ios/README.md) · [全部文档](docs/README.md)
+
